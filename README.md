@@ -1,35 +1,100 @@
 # Bengaluru Urban Livability Index
 
-A compact Jupyter Notebook project that builds a synthetic livability index for ten Bengaluru neighborhoods using five civic dimensions:
+**Live dashboard:** https://bengaluru-urban-livability-indexgit-c2htjvekmyrpfngyxu2efx.streamlit.app/
 
-- Air Quality
-- Green Cover
-- Healthcare Access
-- Public Transit
+A Streamlit dashboard and companion notebook for exploring a synthetic livability index across ten Bengaluru neighborhoods.
+
+The project compares neighborhoods across five civic dimensions:
+
+- Air quality
+- Green cover
+- Healthcare access
+- Public transit
 - Congestion
 
-The notebook covers data creation, cleaning, normalization, composite scoring, exploratory charts, K-Means clustering, an interactive Folium map, weight sensitivity analysis, and generated civic recommendations.
+Each indicator is normalized to a 0-10 score, combined into a weighted livability score, ranked, clustered with K-Means, and visualized through charts and an interactive Folium map.
 
-## Project layout
+## Features
+
+- Interactive Streamlit dashboard
+- Adjustable weights for each livability dimension
+- Neighborhood ranking and tiering
+- Normalized score heatmap
+- Radar comparison for selected neighborhoods
+- K-Means clustering with PCA visualization
+- Interactive Folium map with neighborhood markers
+- Raw and normalized data tables
+- Notebook version of the analysis workflow
+
+## Project Structure
 
 ```text
 Bengaluru Urban Livability Index/
-├── notebooks/
-│   └── Bengaluru_Urban_Livability_Index.ipynb
-├── README.md
-└── requirements.txt
+|-- app.py
+|-- README.md
+|-- requirements.txt
+`-- notebooks/
+    `-- Bengaluru_Urban_Livability_Index.ipynb
 ```
 
-## Notes
+## Setup
 
-The data is synthetic and meant for analysis practice, presentation, and dashboard prototyping. Values are chosen to be plausible, not authoritative.
+From the project folder, create and activate a virtual environment:
 
-## Streamlit dashboard
+```bash
+python -m venv .venv
+```
 
-Run the dashboard from the project folder:
+On Windows PowerShell:
+
+```bash
+.\.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Run the Dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-The dashboard keeps the notebook's main workflow but makes the weights, rankings, radar comparison, clustering view, and map interactive.
+Then open the local URL shown by Streamlit in your browser.
+
+## Run the Notebook
+
+Start Jupyter from the project folder:
+
+```bash
+jupyter notebook
+```
+
+Open:
+
+```text
+notebooks/Bengaluru_Urban_Livability_Index.ipynb
+```
+
+## Data Note
+
+The dataset is synthetic and intended for analysis practice, presentation, and dashboard prototyping. The values are plausible examples, not official civic measurements.
+
+## Tech Stack
+
+- Python
+- Streamlit
+- Pandas and NumPy
+- Plotly
+- Folium
+- scikit-learn
+- Jupyter
